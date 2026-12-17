@@ -1,0 +1,30 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+#*#
+*.tmp
+
+# Heavy binary trajectories and intermediate GROMACS artifacts
+*.xtc
+*.trr
+*.edr
+*.tpr
+*.cpt
+*.gro
+*.pdb
+*.top
+*.itp
+*.ndx
+*.xvg
+*.xpm
+*.log
+*.dat
+*.tiff
+*.tif
+*.mp4
+*.tar.gz
+mmpbsa_run/
+charmm-gui-*/
+temp_plots/

@@ -1,0 +1,12 @@
+&general
+sys_name="OmpK36-Procteicin",
+startframe=1,
+endframe=101,
+forcefields="oldff/leaprc.ff99SB"
+/
+&gb
+igb=5, saltcon=0.150
+/
+&pb
+istrng=0.150,
+/

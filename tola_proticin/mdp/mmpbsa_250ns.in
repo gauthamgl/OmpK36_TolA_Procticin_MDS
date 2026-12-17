@@ -1,0 +1,26 @@
+# ==============================================================================
+# mmpbsa_250ns.in - MM-PBSA / MM-GBSA Binding Free Energy Calculation
+# System: TolA (Chain A) + Bacteriocin (Chain B) Complex
+# Sampling: Last 50 ns (200.0 to 250.0 ns, 500 frames sampled at interval 5)
+# ==============================================================================
+&general
+sys_name="TolA_Bacteriocin_250ns",
+startframe=10000,
+endframe=12500,
+interval=5,
+temperature=300.0,
+verbose=2,
+/
+&gb
+igb=5,
+saltcon=0.150,
+/
+&pb
+istrng=0.150,
+fillratio=4.0,
+radiopt=0,
+/
+&decomp
+idecomp=1,
+dec_verbose=1,
+/

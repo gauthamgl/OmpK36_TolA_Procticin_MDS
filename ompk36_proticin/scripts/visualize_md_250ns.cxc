@@ -1,0 +1,71 @@
+# ============================================================
+# ChimeraX MD Trajectory — 250 ns OmpK36 + Procteicin
+# Protein + Membrane (Full Animated Trajectory)
+# ============================================================
+#
+# Open ChimeraX → type:
+#   open ompk36_proticin/scripts/visualize_md_250ns.cxc
+#
+# ============================================================
+
+# --- Load FULL animated trajectory (Protein + Membrane) ---
+open prot_memb_traj_250ns.pdb coordset true
+
+# --- Background ---
+set bgColor white
+
+# ============================================================
+# PROTEIN
+# ============================================================
+# Hide all atoms initially
+hide atoms
+
+# Show protein as cartoon
+cartoon
+
+# Color OmpK36 Trimer (A, B, C) — shades of blue
+color /A #2563EB target c
+color /B #3B82F6 target c
+color /C #7DD3FC target c
+
+# Color Procteicin (D) — vivid red
+color /D #EF4444 target c
+
+# ============================================================
+# MEMBRANE (POPE/POPG)
+# ============================================================
+# Show lipids as sticks
+show :POPE,POPG atoms
+style :POPE,POPG stick
+size :POPE,POPG stickRadius 0.12
+
+# Color lipids — tan carbons with element coloring
+color :POPE,POPG tan target a
+color byhetero :POPE,POPG
+
+# Make membrane semi-transparent to keep focus on protein
+transparency :POPE,POPG 50 target a
+
+# ============================================================
+# LIGHTING & CAMERA
+# ============================================================
+lighting soft
+graphics silhouettes true width 1.5
+
+view
+turn x 90
+
+# --- Title ---
+2dlabels create title text "OmpK36-Procteicin in Membrane (250 ns MD)" xpos 0.10 ypos 0.93 size 22 bold true color black
+
+# ============================================================
+# RECORD VIDEO
+# ============================================================
+# Phase 1: Play through all 125 trajectory frames
+# Phase 2: Slow 360-degree rotation at final frame
+movie record
+coordset #1 1,125,1
+wait 125
+turn y 2 180
+wait 180
+movie encode ompk36_procteicin_membrane_250ns.mp4 quality high framerate 25
